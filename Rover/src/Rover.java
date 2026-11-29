@@ -37,28 +37,28 @@ public class Rover{
                 if(y+1<=y_max){
                     y++;
                 }else{
-                    //error
+                    throw new IllegalStateException("North limit reached (y = " + y_max + ")");
                 }
             }
             if(this.orient == Orientation.S){
                 if(y-1>=0){
                     y--;
                 }else{
-                    //error
+                    throw new IllegalStateException("South limit reached (y = 0)");
                 }
             }
             if(this.orient == Orientation.E){
                 if(x+1<=x_max){
                     x++;
                 }else{
-                    //error
+                   throw new IllegalStateException("East limit reached (x = " + x_max + ")");
                 }
             }
             if(this.orient == Orientation.W){
                 if(x-1 >=0){
                     x--;
                 }else{
-                    //error
+                    throw new IllegalStateException("West limit reached (x = 0)");
                 }
             }
         }
@@ -84,6 +84,11 @@ public class Rover{
                 orient = Orientation.N;
             }
         }
+    }
+
+    @Override 
+    public String toString(){
+        return x + " " + y + " " + orient;
     }
 
 }
