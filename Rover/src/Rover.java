@@ -1,14 +1,12 @@
 
 public class Rover{
-    private int x,y,x_min,x_max, y_min, y_max;
+    private int x,y,x_max,y_max;
     private Orientation orient;
 
     public Rover(){
         x =0;
         y=0;
-        x_min = 0;
         x_max= 0;
-        y_min= 0;
         y_max=0;
         orient= Orientation.N;
     }
@@ -21,16 +19,8 @@ public class Rover{
         this.y = y;
     }
 
-    public void set_x_min(int x_min){
-        this.x_min =x_min;
-    }
-
     public void set_x_max(int x_max){
         this.x_max =x_max;
-    }
-
-    public void set_y_min(int y_min){
-        this.y_min = y_min;
     }
 
     public void set_y_max(int y_max){
@@ -51,7 +41,7 @@ public class Rover{
                 }
             }
             if(this.orient == Orientation.S){
-                if(y-1>=y_min){
+                if(y-1>=0){
                     y--;
                 }else{
                     //error
@@ -65,7 +55,7 @@ public class Rover{
                 }
             }
             if(this.orient == Orientation.W){
-                if(x-1 >=x_min){
+                if(x-1 >=0){
                     x--;
                 }else{
                     //error
