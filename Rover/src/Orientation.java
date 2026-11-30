@@ -8,7 +8,7 @@ public enum Orientation {
     private final int dx;
     private final int dy;
  
-    Orientation(int dx, int dy) {
+    private Orientation(int dx, int dy) {
         this.dx = dx;
         this.dy = dy;
     }

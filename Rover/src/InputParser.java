@@ -6,6 +6,8 @@ import java.util.List;
 
 
 public class InputParser {
+    //Byte order Marker
+    private static final char BOM = (char) 0xFEFF;
 
     public Mission parse(Reader input) throws IOException {
         List<String> lines = readLines(input);
@@ -17,7 +19,7 @@ public class InputParser {
         List<Mission.RoverProgram> programs = new ArrayList<>();
 
       
-        for (int i = 1; i < lines.size(); i += 2) {
+        for (int i = 1; i < lines.size(); i += 2) { //2 lines per rover
             int positionLineNumber = i + 1;
             int instructionsLineNumber = i + 2;
 
@@ -33,13 +35,15 @@ public class InputParser {
         return new Mission(plateau, programs);
     }
 
-   
     private List<String> readLines(Reader input) throws IOException {
         BufferedReader reader = new BufferedReader(input);
         List<String> lines = new ArrayList<>();
         String line;
         while ((line = reader.readLine()) != null) {
             lines.add(line);
+        }
+        if (!lines.isEmpty() && !lines.get(0).isEmpty() && lines.get(0).charAt(0) == BOM) {
+            lines.set(0, lines.get(0).substring(1));
         }
         while (!lines.isEmpty() && lines.get(lines.size() - 1).isBlank()) {
             lines.remove(lines.size() - 1);
@@ -48,7 +52,7 @@ public class InputParser {
     }
 
     private Plateau parsePlateau(String line) {
-        String[] parts = line.trim().split("\\s+");
+        String[] parts = line.trim().split("\\s+");  // \\s+ means one or many space characters
         if (parts.length != 2) {
             throw new InvalidInputException(1, "2 numbers expected (e.g. '5 5'), found: '" + line + "'.");
         }

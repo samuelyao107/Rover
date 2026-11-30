@@ -30,7 +30,6 @@ public class Rover {
         orientation = orientation.right();
     }
 
-    /** Avance d'une case ; refuse le mouvement s'il ferait sortir le rover du terrain. */
     public void moveForward() {
         int nextX = x + orientation.dx();
         int nextY = y + orientation.dy();
