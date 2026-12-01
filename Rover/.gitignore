@@ -1,0 +1,27 @@
+# --- Compiled files ---
+bin/
+build/
+out/
+*.class
+
+# --- Built jar (rebuilt by run-tests.sh) ---
+rover.jar
+
+# --- Downloaded libraries (JUnit is downloaded by run-tests.sh) ---
+lib/
+
+# --- Editors ---
+# VS Code: keep settings.json (it declares the test folders), ignore the rest
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.iml
+
+# --- Operating systems ---
+.DS_Store
+Thumbs.db
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*~
